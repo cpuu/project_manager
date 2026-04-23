@@ -1,0 +1,21 @@
+{% set total = p.milestones|length %}
+{% set done = p.milestones|selectattr("completed")|list|length %}
+<a href="/projects/{{ p.id }}" class="card">
+  <h3>{{ p.name }}</h3>
+  {% if p.description %}<p class="desc">{{ p.description }}</p>{% endif %}
+
+  <div class="progress">
+    <div class="bar" style="width: {{ (done / total * 100) if total else 0 }}%"></div>
+    <div class="dots">
+      {% for m in p.milestones|sort(attribute="milestone_date") %}
+        <span class="dot {% if m.completed %}done{% endif %}" title="{{ m.title }} ({{ m.milestone_date }})"></span>
+      {% endfor %}
+    </div>
+  </div>
+
+  <p class="meta">
+    <span>{{ done }} / {{ total }} 마일스톤</span>
+    {% if p.target_date %}<span>🎯 {{ p.target_date }}</span>{% endif %}
+  </p>
+  {% if p.end_condition %}<p class="end-condition">🏁 {{ p.end_condition }}</p>{% endif %}
+</a>

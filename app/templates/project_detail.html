@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{{ project.name }} · Project Manager{% endblock %}
+{% block content %}
+<section class="project">
+  <h1>{{ project.name }}
+    <span class="status {{ project.status.value }}">{{ project.status.value }}</span>
+  </h1>
+  {% if project.description %}<p>{{ project.description }}</p>{% endif %}
+  {% if project.end_condition %}
+    <div class="end-condition-box"><strong>🏁 종료 조건</strong><p>{{ project.end_condition }}</p></div>
+  {% endif %}
+  <p class="meta">시작 {{ project.start_date }}{% if project.target_date %} · 목표 {{ project.target_date }}{% endif %}</p>
+</section>
+
+<section class="timeline">
+  <h2>마일스톤</h2>
+  <ul id="milestone-list">
+    {% for milestone in milestones %}
+      {% include "partials/milestone_item.html" %}
+    {% else %}
+      <li class="empty">아직 마일스톤이 없습니다.</li>
+    {% endfor %}
+  </ul>
+
+  <form method="post" action="/projects/{{ project.id }}/milestones" class="form inline">
+    <input name="title" placeholder="마일스톤 제목" required>
+    <input name="milestone_date" type="date">
+    <button type="submit" class="btn primary">+ 추가</button>
+  </form>
+</section>
+
+<section class="actions-bar">
+  <form method="post" action="/projects/{{ project.id }}/status">
+    {% if project.status.value == "active" %}
+      <input type="hidden" name="status" value="completed">
+      <button class="btn">✓ 완료로 전환</button>
+    {% else %}
+      <input type="hidden" name="status" value="active">
+      <button class="btn">↻ 재개</button>
+    {% endif %}
+  </form>
+  <form method="post" action="/projects/{{ project.id }}/delete"
+        onsubmit="return confirm('이 프로젝트를 삭제할까요?')">
+    <button class="btn danger">삭제</button>
+  </form>
+</section>
+{% endblock %}

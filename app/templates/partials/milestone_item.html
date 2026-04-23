@@ -1,0 +1,17 @@
+<li id="milestone-{{ milestone.id }}" class="milestone {% if milestone.completed %}done{% endif %}">
+  <button hx-post="/milestones/{{ milestone.id }}/toggle"
+          hx-target="#milestone-{{ milestone.id }}"
+          hx-swap="outerHTML"
+          class="check" type="button"
+          title="{% if milestone.completed %}되돌리기{% else %}완료 표시{% endif %}">
+    {% if milestone.completed %}●{% else %}○{% endif %}
+  </button>
+  <div class="info">
+    <strong>{{ milestone.title }}</strong>
+    <span class="date">{{ milestone.milestone_date }}</span>
+    {% if milestone.description %}<p>{{ milestone.description }}</p>{% endif %}
+  </div>
+  <form method="post" action="/milestones/{{ milestone.id }}/delete" class="remove-form">
+    <button type="submit" class="remove" title="삭제">✕</button>
+  </form>
+</li>

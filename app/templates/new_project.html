@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}새 프로젝트 · Project Manager{% endblock %}
+{% block content %}
+<h1>새 프로젝트</h1>
+<form method="post" action="/projects" class="form">
+  <label>이름 <input name="name" required autofocus></label>
+  <label>설명 <textarea name="description" rows="2"></textarea></label>
+  <label>종료 조건
+    <textarea name="end_condition" rows="2" placeholder="이 프로젝트가 '끝났다'고 말할 수 있는 조건"></textarea>
+  </label>
+  <div class="row">
+    <label>시작일 <input name="start_date" type="date"></label>
+    <label>목표일 <input name="target_date" type="date"></label>
+  </div>
+  <div class="actions">
+    <a href="/" class="btn">취소</a>
+    <button type="submit" class="btn primary">추가</button>
+  </div>
+</form>
+{% endblock %}

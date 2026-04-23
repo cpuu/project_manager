@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<section>
+  <h1>진행 중 <span class="count">{{ active|length }}</span></h1>
+  <div class="grid">
+    {% for p in active %}{% include "partials/project_card.html" %}{% else %}
+      <p class="empty">진행 중인 프로젝트가 없습니다. <a href="/projects/new">첫 프로젝트 추가 →</a></p>
+    {% endfor %}
+  </div>
+</section>
+
+{% if completed %}
+<section class="subdued">
+  <h2>완료 <span class="count">{{ completed|length }}</span></h2>
+  <div class="grid">
+    {% for p in completed %}{% include "partials/project_card.html" %}{% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}
