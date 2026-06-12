@@ -4,12 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Commands
 
-Dependencies are managed with **uv** (not pip/poetry). The dev server port is **7999** and the project intentionally binds to `127.0.0.1` only — it is designed as a single-user local tool, not something to expose.
+Dependencies are managed with **uv** (not pip/poetry). The dev server port is **7777** and the project intentionally binds to `127.0.0.1` only — it is designed as a single-user local tool, not something to expose.
 
 ```bash
 uv sync                                                          # install / sync deps from uv.lock
-uv run project-manager                                           # run the app (port 7999, reload on)
-uv run uvicorn app.main:app --host 127.0.0.1 --port 7999 --reload  # equivalent, with more control
+uv run project-manager                                           # run the app (port 7777, reload on)
+uv run uvicorn app.main:app --host 127.0.0.1 --port 7777 --reload  # equivalent, with more control
 ```
 
 To reset state during development, delete `project_manager.db` — it is re-created on next startup via `init_db()`.

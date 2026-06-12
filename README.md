@@ -16,4 +16,4 @@ uv sync
 uv run project-manager
 ```
 
-Open http://127.0.0.1:7999
+Open http://127.0.0.1:7777
